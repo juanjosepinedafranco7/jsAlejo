@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a Promesas en JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="emoji">🎯</div>
+            <h1>Introducción a Promesas en JavaScript</h1>
+            <div class="status-dot">🟢</div>
+        </header>
+
+        <section class="card objectives">
+            <h2>🎯 Objetivo de la clase</h2>
+            <ul>
+                <li>Entender qué es una <strong>Promesa</strong></li>
+                <li>Comprender <code>resolve</code> y <code>reject</code></li>
+                <li>Usar correctamente <code>.then()</code> y <code>.catch()</code></li>
+                <li>Encadenar promesas</li>
+                <li>Identificar errores comunes al no retornar una promesa</li>
+            </ul>
+        </section>
+
+        <!-- Ejercicio 1 -->
+        <section class="card exercise green">
+            <div class="exercise-header">
+                <span class="badge">🟢 Ejercicio 1</span>
+                <h2>Mi Primera Promesa</h2>
+            </div>
+            
+            <div class="objective-box">
+                <strong>🎯 Objetivo:</strong> Comprender la estructura básica de una promesa
+            </div>
+
+            <div class="content-block">
+                <h3>📘 Enunciado</h3>
+                <p>Crear una función: <code>function saludar(nombre)</code></p>
+                
+                <div class="requirements">
+                    <p>La función debe:</p>
+                    <ul>
+                        <li>Esperar <strong>2 segundos</strong> usando <code>setTimeout</code></li>
+                        <li>Si el nombre es <code>"Alejo"</code> → resolver con: <em>"Hola Alejo, bienvenido"</em></li>
+                        <li>Si no → rechazar con: <em>"No te conozco"</em></li>
+                    </ul>
+                </div>
+
+                <div class="interactive-box">
+                    <h4>🧪 Probar código:</h4>
+                    <input type="text" id="input-nombre" placeholder="Escribe un nombre (prueba 'Alejo')" value="Alejo">
+                    <button onclick="probarEjercicio1()">Ejecutar saludar()</button>
+                    <div id="resultado-1" class="result-output"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicio 2 -->
+        <section class="card exercise yellow">
+            <div class="exercise-header">
+                <span class="badge">🟡 Ejercicio 2</span>
+                <h2>Encadenamiento Simple</h2>
+            </div>
+
+            <div class="objective-box">
+                <strong>🎯 Objetivo:</strong> Entender que el valor retornado en un <code>.then()</code> pasa al siguiente
+            </div>
+
+            <div class="content-block">
+                <h3>📘 Enunciado</h3>
+                <p>Crear dos funciones que se encadenen:</p>
+                
+                <div class="function-def">
+                    <h4>1️⃣ obtenerNumero()</h4>
+                    <p>Espera 2 segundos. Resuelve con el número <strong>10</strong></p>
+                </div>
+
+                <div class="function-def">
+                    <h4>2️⃣ multiplicarPorDos(numero)</h4>
+                    <p>Espera 2 segundos. Resuelve con el número × <strong>2</strong></p>
+                </div>
+
+                <div class="interactive-box">
+                    <h4>🧪 Probar encadenamiento:</h4>
+                    <button onclick="probarEjercicio2()">Ejecutar obtenerNumero() → multiplicarPorDos()</button>
+                    <div id="resultado-2" class="result-output"></div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Ejercicio de análisis</h4>
+                    <p>Compara el código correcto vs el incorrecto:</p>
+                    <button onclick="probarErrorComun()" class="btn-error">Ver error común (sin return)</button>
+                    <div id="resultado-error" class="result-output"></div>
+                    
+                    <div class="questions">
+                        <p><strong>Preguntas:</strong></p>
+                        <ul>
+                            <li>¿Qué imprime el error común? <span class="answer">undefined</span></li>
+                            <li>¿Por qué? <span class="answer">Falta el return</span></li>
+                            <li>¿Qué retorna .then()? <span class="answer">Una nueva promesa</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicio 3 -->
+        <section class="card exercise orange">
+            <div class="exercise-header">
+                <span class="badge">🟠 Ejercicio 3</span>
+                <h2>Encadenamiento con Validación</h2>
+            </div>
+
+            <div class="objective-box">
+                <strong>🎯 Objetivo:</strong> Aprender cómo detener el flujo cuando ocurre un error
+            </div>
+
+            <div class="content-block">
+                <h3>📘 Enunciado</h3>
+                
+                <div class="function-def">
+                    <h4>obtenerEdad()</h4>
+                    <p>Resuelve con: <input type="number" id="input-edad" value="17" min="1" max="100" style="width: 60px;"></p>
+                </div>
+
+                <div class="function-def">
+                    <h4>verificarMayorDeEdad(edad)</h4>
+                    <ul>
+                        <li>Si edad ≥ 18 → <em>"Eres mayor de edad"</em></li>
+                        <li>Si edad < 18 → <strong>rechazar</strong> con <em>"Eres menor de edad"</em></li>
+                    </ul>
+                </div>
+
+                <div class="interactive-box">
+                    <h4>🧪 Probar validación:</h4>
+                    <button onclick="probarEjercicio3()">Ejecutar verificación</button>
+                    <div id="resultado-3" class="result-output"></div>
+                </div>
+
+                <div class="result-box expected">
+                    <strong>🎯 Resultado esperado:</strong> Con edad 17 debe ejecutarse el <code>.catch()</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card concepts">
+            <h2>🧩 Conceptos Clave</h2>
+            
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <span class="arrow">→</span>
+                    <div>
+                        <strong>Promesa → resolve(valor)</strong>
+                        <span class="arrow-flow">→</span>
+                        <code>.then(valor)</code>
+                    </div>
+                </div>
+                
+                <div class="concept-item">
+                    <span class="arrow">→</span>
+                    <div>
+                        <strong>Promesa → reject(error)</strong>
+                        <span class="arrow-flow">→</span>
+                        <code>.catch(error)</code>
+                    </div>
+                </div>
+                
+                <div class="concept-item highlight">
+                    <span class="star">⭐</span>
+                    <div>
+                        <code>.then()</code> <strong>SIEMPRE</strong> retorna una nueva promesa
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-illustration">
+                <div class="bar bar-1"></div>
+                <div class="bar bar-2"></div>
+                <div class="bar bar-3"></div>
+            </div>
+        </section>
+
+        <section class="card evaluation">
+            <h2>📋 Criterios de Evaluación</h2>
+            
+            <table class="criteria-table">
+                <thead>
+                    <tr><th>Criterio</th><th>Estado</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Usa correctamente <code>new Promise</code></td><td id="criterio-1">⭕</td></tr>
+                    <tr><td>Retorna correctamente las promesas</td><td id="criterio-2">⭕</td></tr>
+                    <tr><td>Usa <code>.then()</code> correctamente</td><td id="criterio-3">⭕</td></tr>
+                    <tr><td>Maneja errores con <code>.catch()</code></td><td id="criterio-4">⭕</td></tr>
+                    <tr><td>Entiende el flujo asíncronico</td><td id="criterio-5">⭕</td></tr>
+                    <tr><td>Sustenta correctamente</td><td id="criterio-6">⭕</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="footer">
+            <p>Introducción a Promesas en JavaScript</p>
+            <div class="footer-icons">🎯 📘 🟢 🟡 🟠</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
